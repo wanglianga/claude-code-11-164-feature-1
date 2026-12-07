@@ -1,0 +1,14 @@
+# 版本控制 / 构建上下文忽略
+.git
+.gitignore
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+backend/.venv/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/
+*.log
+/tmp/
+.DS_Store

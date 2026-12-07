@@ -1,0 +1,25 @@
+services:
+  xingqiao-sched:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xingqiao-sched:1.0.0
+    container_name: xingqiao-sched
+    ports:
+      - "8000:8000"
+    environment:
+      # SQLite 数据库放在持久化卷中
+      SCHED_DATA_DIR: /data
+    volumes:
+      - sched_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=5); sys.exit(0 if r.status==200 else 1)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 12s
+
+volumes:
+  sched_data:
+    name: xingqiao_sched_data
