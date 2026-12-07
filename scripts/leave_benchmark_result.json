@@ -1,0 +1,32 @@
+{
+  "generated_at_note": "由 scripts/verify_leave_payroll.py 实际 HTTP 发送并按响应/台账字节统计",
+  "employee": "emp-bench",
+  "period_segments": 80,
+  "edits": 20,
+  "declaration": {
+    "transmissions_total": 21,
+    "segment_records_edit_traffic": 1600,
+    "segment_records_total_incl_initial": 1680,
+    "payload_bytes_edit_traffic": 320000,
+    "payload_bytes_total": 335997,
+    "server_payload_bytes_total": 335997
+  },
+  "events": {
+    "transmissions_total": 120,
+    "events_edit_traffic": 40,
+    "events_total_incl_initial": 120,
+    "payload_bytes_edit_traffic": 12439,
+    "payload_bytes_total": 37165,
+    "server_payload_bytes_total": 37165,
+    "order_metadata": "每事件含 seq（同员工同期 1..120 单调）、event_uid、transport_no、source_key/version"
+  },
+  "final_reconciled_minutes": 7200,
+  "comparison": {
+    "edit_traffic_segment_records_decl_vs_events": "1600 vs 40",
+    "edit_traffic_bytes_decl_vs_events": [
+      320000,
+      12439
+    ],
+    "ratio_event_over_decl_edit_bytes": 0.0389
+  }
+}

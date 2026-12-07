@@ -83,3 +83,81 @@ class CheckinIn(BaseModel):
 
 class DayQuery(BaseModel):
     day: Optional[int] = None
+
+
+# ---------------------------------------------------------------- 请假 / 工资
+
+class LeaveRangeIn(BaseModel):
+    start_min: int = Field(ge=0, le=200_000)
+    end_min: int = Field(ge=0, le=200_000)
+
+
+class LeaveCreateIn(BaseModel):
+    leave_type: Literal["personal", "paid"]
+    ranges: list[LeaveRangeIn] = Field(min_length=1)
+    reason: str = ""
+    employee_id: Optional[str] = None
+
+
+class LeaveReselectIn(BaseModel):
+    leave_type: Literal["personal", "paid"]
+    ranges: list[LeaveRangeIn] = Field(min_length=1)
+    reason: Optional[str] = None
+
+
+class CoverageIn(BaseModel):
+    segment_id: str
+    substitute_employee_id: Optional[str] = None
+    note: str = ""
+
+
+class LeaveApproveIn(BaseModel):
+    note: str = ""
+    coverages: list[CoverageIn] = Field(default_factory=list)
+
+
+class ReturnClaimIn(BaseModel):
+    segment_id: Optional[str] = None
+    start_min: int = Field(ge=0, le=200_000)
+    end_min: int = Field(ge=0, le=200_000)
+    note: str = ""
+
+
+class SiteRecordIn(BaseModel):
+    note: str = ""
+    start_min: Optional[int] = Field(default=None, ge=0, le=200_000)
+    end_min: Optional[int] = Field(default=None, ge=0, le=200_000)
+
+
+class CoverageActualIn(BaseModel):
+    start_min: int = Field(ge=0, le=200_000)
+    end_min: int = Field(ge=0, le=200_000)
+    note: str = ""
+
+
+class ResponsibilityResolveIn(BaseModel):
+    range_start_min: int = Field(ge=0, le=200_000)
+    range_end_min: int = Field(ge=0, le=200_000)
+    owner_employee_id: str
+    note: str = ""
+
+
+class QuotaIn(BaseModel):
+    employee_id: str
+    period_code: str
+    granted_minutes: int = Field(ge=0, le=200_000)
+
+
+class PeriodCreateIn(BaseModel):
+    code: str = Field(min_length=1, max_length=40)
+    label: str = ""
+    start_min: Optional[int] = Field(default=None, ge=0, le=200_000)
+    end_min: Optional[int] = Field(default=None, ge=0, le=200_000)
+
+
+class LockIn(BaseModel):
+    force: bool = False
+
+
+class FaultIn(BaseModel):
+    match: dict = Field(default_factory=dict)

@@ -5,6 +5,10 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Schedule from './pages/Schedule'
 import Commitments from './pages/Commitments'
+import Leave from './pages/Leave'
+import LeaveDetail from './pages/LeaveDetail'
+import LeaveReview from './pages/LeaveReview'
+import Payroll from './pages/Payroll'
 import Swaps from './pages/Swaps'
 import SwapDetail from './pages/SwapDetail'
 import Review from './pages/Review'
@@ -26,6 +30,10 @@ export default function App() {
       <Route path="/" element={<Guard><Dashboard /></Guard>} />
       <Route path="/schedule" element={<Guard><Schedule /></Guard>} />
       <Route path="/commitments" element={<Guard><Commitments /></Guard>} />
+      <Route path="/leave" element={<Guard><Leave /></Guard>} />
+      <Route path="/leave-review" element={<Guard><LeaveReview /></Guard>} />
+      <Route path="/leave/:id" element={<Guard><LeaveDetail /></Guard>} />
+      <Route path="/payroll" element={<Guard><Payroll /></Guard>} />
       <Route path="/swaps" element={<Guard><Swaps /></Guard>} />
       <Route path="/swaps/:id" element={<Guard><SwapDetail /></Guard>} />
       <Route path="/review" element={<Guard><Review /></Guard>} />

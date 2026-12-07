@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .db import connect, init_schema
 from .seed import seed_all
-from .routers import auth, clock, catalog, schedule, swaps, site, audit, demo
+from .routers import auth, clock, catalog, schedule, swaps, site, audit, demo, leave, payroll
 
 APP_DIR = Path(__file__).resolve().parent
 FRONTEND_DIST = Path(os.environ.get("FRONTEND_DIST", str(APP_DIR.parent.parent / "frontend" / "dist")))
@@ -48,6 +48,12 @@ def create_app() -> FastAPI:
             if empty:
                 seed_all(conn)
                 conn.commit()
+            # 重启恢复：把持久发件箱中未确认的工资事件补投（同一传输号幂等）
+            try:
+                from . import leave as leave_svc
+                leave_svc.flush_outbox(conn)
+            except Exception as exc:  # 工资端暂不可用不应阻止应用启动
+                print(f"[startup] outbox flush skipped: {exc!r}")
         finally:
             conn.close()
 
@@ -71,6 +77,8 @@ def create_app() -> FastAPI:
     app.include_router(site.router)
     app.include_router(audit.router)
     app.include_router(audit.dash_router)
+    app.include_router(leave.router)
+    app.include_router(payroll.router)
     app.include_router(demo.router)
 
     # 生产/容器形态：托管 React 构建产物（SPA 回退到 index.html）

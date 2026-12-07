@@ -1156,9 +1156,15 @@ def dashboard(conn: sqlite3.Connection) -> dict[str, Any]:
 def reseed(conn: sqlite3.Connection) -> None:
     """清空并重建种子（演示重置）。"""
     conn.execute("PRAGMA foreign_keys=OFF")
-    for t in ("audit_events", "sessions", "clock_state", "handovers", "assignment_history",
-              "swap_consents", "swap_requests", "commitments", "responsibilities", "shifts",
-              "skills", "posts", "stores", "employees"):
+    for t in (
+        "pay_corrections", "pay_slips", "pay_declarations", "pay_source_state",
+        "pay_events", "pay_transmissions", "pay_periods",
+        "leave_sync_outbox", "leave_responsibility_decisions",
+        "leave_coverage_actuals", "leave_coverages", "leave_paid_quota",
+        "leave_returns", "leave_segment_versions", "leave_segments", "leave_requests",
+        "audit_events", "sessions", "clock_state", "handovers", "assignment_history",
+        "swap_consents", "swap_requests", "commitments", "responsibilities", "shifts",
+        "skills", "posts", "stores", "employees"):
         conn.execute(f"DROP TABLE IF EXISTS {t}")
     conn.execute("PRAGMA foreign_keys=ON")
     init_schema(conn)

@@ -9,9 +9,12 @@ const NAV = [
   { to: '/', label: '总览', end: true },
   { to: '/schedule', label: '排班编辑' },
   { to: '/commitments', label: '个人承诺' },
+  { to: '/leave', label: '请假申请' },
+  { to: '/leave-review', label: '请假审批' },
   { to: '/swaps', label: '换班征询' },
-  { to: '/review', label: '主管审查' },
+  { to: '/review', label: '换班审查' },
   { to: '/site', label: '现场接班' },
+  { to: '/payroll', label: '工资锁期' },
   { to: '/trace', label: '办理追溯' },
 ]
 

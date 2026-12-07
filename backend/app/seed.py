@@ -162,6 +162,14 @@ def seed_all(conn: sqlite3.Connection) -> None:
                 (new_id("his-"), sid, eid, at(0, 7)),
             )
     conn.execute("INSERT INTO clock_state(id,now_min) VALUES(1,?)", (SEED_CLOCK_MIN,))
+    # 有薪假分钟额度（虚构规则：按薪资期直接给定；默认每人每期 480 分钟=8h）
+    for emp_id, _no, _name, _role in EMPLOYEES:
+        for period, granted in (("PW-00", 480), ("PW-01", 480)):
+            conn.execute(
+                "INSERT INTO leave_paid_quota(id,employee_id,period_code,granted_minutes,"
+                "consumed_minutes,updated_clock_min) VALUES(?,?,?,?,0,?)",
+                (new_id("lq-"), emp_id, period, granted, SEED_CLOCK_MIN),
+            )
     conn.execute(
         "INSERT INTO audit_events(id,operation_id,clock_min,actor_id,actor_name,type,message,payload_json) "
         "VALUES(?,?,?,?,?,?,?,?)",

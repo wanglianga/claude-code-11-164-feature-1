@@ -27,3 +27,13 @@ def showcase(emp=Depends(require_roles("scheduler", "supervisor"))):
         return services.run_showcase(conn)
     finally:
         conn.close()
+
+
+@router.post("/leave-showcase")
+def leave_showcase(emp=Depends(require_roles("scheduler", "supervisor"))):
+    from .. import leave as leave_svc
+    conn = connect()
+    try:
+        return leave_svc.run_leave_showcase(conn)
+    finally:
+        conn.close()
